@@ -99,7 +99,7 @@ footer{color:var(--muted);font:400 .8rem var(--mono);text-align:center}
 .proj.fz{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px 32px;align-items:start}
 .fz .txt{display:flex;flex-direction:column;gap:12px;min-width:0}
 .fz .links{display:flex;flex-wrap:wrap;gap:10px 18px;font-weight:500}
-.fz .new{font:500 .7rem var(--mono);letter-spacing:.06em;padding:3px 9px;border-radius:999px;color:var(--bg);background:var(--accent)}
+.proj .new{font:500 .7rem var(--mono);letter-spacing:.06em;padding:3px 9px;border-radius:999px;color:var(--bg);background:var(--accent)}
 .shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 0}
 .shots a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b1638;transition:transform .2s,border-color .2s}
 .shots a:hover{transform:translateY(-3px);border-color:var(--accent)}
@@ -145,6 +145,50 @@ footer{color:var(--muted);font:400 .8rem var(--mono);text-align:center}
 .info b{color:var(--ink)}
 @media (max-width:720px){.proj.fz{grid-template-columns:minmax(0,1fr)}.demo{order:-1}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.it.urg .e,.bulb,.it.pop,.stage.scanning .receipt .scan{animation:none}.door,.receipt{transition:none}}
+/* Zitouna: featured project with a live microservices simulator (business rules + request flow + certificate). */
+.proj.zt{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px 32px;align-items:start}
+.zt .txt{display:flex;flex-direction:column;gap:12px;min-width:0}
+.zt .links{display:flex;flex-wrap:wrap;gap:10px 18px;font-weight:500}
+.chip.ms{color:#c9dc8c;background:#2c3415}
+.lab{display:flex;flex-direction:column;gap:12px;background:rgba(6,11,29,.55);border:1px solid var(--line);border-radius:14px;padding:16px}
+.lab h4{margin:0;font:500 .78rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.lab label{display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.lab .lv{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lab output{font:500 .82rem var(--mono)}
+.tag{align-self:flex-start;font:500 .68rem var(--mono);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.good{color:#9be3a0;background:#163a22}.tag.mid{color:#f2c46b;background:#3a2c0f}.tag.bad{color:#ff8f8f;background:#3d1518}
+.lab input[type=range]{width:100%;accent-color:#a8c06a}
+.lab .go{font-size:.82rem;padding:9px 14px;color:var(--bg);background:#a8c06a;border-color:#a8c06a;font-weight:600}
+.lab .go:hover{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+.lab .go:disabled{opacity:.55;cursor:wait}
+.result{min-height:20px}
+.cert{display:flex;gap:12px;align-items:center;background:#fbf7e8;color:#2f2a14;border-radius:10px;padding:10px 12px;box-shadow:0 10px 24px rgba(0,0,0,.4);border-top:4px solid #a8c06a;animation:certin .5s cubic-bezier(.3,1.4,.5,1)}
+.cert .qr{width:74px;height:74px;flex:none}
+.cert b{display:block;font:700 .95rem var(--display);color:#3d4f12}
+.cert small{display:block;font:400 .74rem/1.45 var(--body);color:#5b5436}
+.alert{border-radius:10px;padding:10px 12px;background:#3d1518;border:1px solid #8c2a30;color:#ffd0d0;font-size:.85rem;animation:certin .4s ease-out}
+@keyframes certin{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.flow{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:14px;align-items:stretch}
+.archwrap{min-width:0;overflow-x:auto;border-radius:14px}
+.flow svg.arch{display:block;width:100%;height:auto;background:rgba(6,11,29,.55);border:1px solid var(--line);border-radius:14px}
+.arch .e{fill:none;stroke:rgba(140,165,235,.35);stroke-width:1.6}
+.arch .e.feign{stroke:#9fc0ff;stroke-dasharray:5 4}
+.arch .e.evt{stroke:#f3d38a;stroke-dasharray:2 4;stroke-linecap:round}
+.arch .e.live{stroke-width:3;filter:drop-shadow(0 0 4px currentColor)}
+.arch .n rect{fill:#13224d;stroke:rgba(140,165,235,.45);stroke-width:1.2;transition:fill .25s,stroke .25s}
+.arch .n text{fill:#eaf0ff;font:600 12px var(--body);text-anchor:middle}
+.arch .n .p{fill:#a6b3d8;font:400 9.5px var(--mono)}
+.arch .n.hit rect{fill:#2b3d12;stroke:#a8c06a}
+.arch .n.ko rect{fill:#4a161b;stroke:#ff6b6b}
+.arch .n.bus rect{fill:#3a2c0f;stroke:#f3d38a}
+.arch .leg{fill:#a6b3d8;font:400 10px var(--mono)}
+.arch .pk{fill:#a8c06a;filter:drop-shadow(0 0 6px #a8c06a)}
+.arch .pk.evt{fill:#f3d38a;filter:drop-shadow(0 0 6px #f3d38a)}
+.console{margin:0;background:#050914;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:400 .74rem/1.6 var(--mono);color:#b9c7ea;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;height:250px}
+.console div{white-space:normal;animation:certin .25s ease-out}
+.console .ok{color:#9be3a0}.console .warn{color:#ff9d9d}.console .ev{color:#f3d38a}.console .sec{color:#d79be6}
+@media (max-width:820px){.proj.zt,.flow{grid-template-columns:minmax(0,1fr)}.console{height:180px}.flow svg.arch{min-width:640px}}
+@media (prefers-reduced-motion:reduce){.cert,.alert,.console div{animation:none}}
 </style>
 </head>
 <body>
@@ -273,6 +317,56 @@ footer{color:var(--muted);font:400 .8rem var(--mono);text-align:center}
             <a href="img/frigo-zero/inventory.webp" target="_blank" rel="noopener"><img src="img/frigo-zero/inventory.webp" width="360" height="799" loading="lazy" alt="Frigo Zéro : inventaire avec badges de fraîcheur"></a>
             <figcaption data-en="Screenshots of the real app (Android)">Captures de l'application réelle (Android)</figcaption>
           </figure>
+        </article>
+        <article class="proj zt" id="zitouna">
+          <div class="txt">
+            <header><h3>Zitouna</h3><span class="chip api">API</span><span class="chip ms">MICROSERVICES</span><span class="new" data-en="NEW">NOUVEAU</span></header>
+            <span class="ctx" data-en="Olive oil traceability · Spring Boot microservices project · 2026">Traçabilité de l'huile d'olive · mini-projet microservices Spring Boot · 2026</span>
+            <p data-en="Follows a batch of olives from the grove to certified oil: the consumer scans the certificate's QR code to see where the oil comes from, when it was pressed and how good it is. Seven Spring Boot services behind a gateway: Eureka discovery, centralised Config Server, then Harvest, Milling and Quality, each with its own PostgreSQL database migrated by Flyway.">Suit un lot d'olives du verger jusqu'à l'huile certifiée : le consommateur scanne le QR code du certificat et voit d'où vient l'huile, quand elle a été pressée et quelle est sa qualité. Sept services Spring Boot derrière une gateway : annuaire Eureka, Config Server centralisé, puis Récolte, Trituration et Qualité, chacun avec sa base PostgreSQL migrée par Flyway.</p>
+            <p data-en="Synchronous calls with OpenFeign, asynchronous events with RabbitMQ (the quality service publishes an AnalysisValidated event consumed by Harvest and Notification), Keycloak security with JWT and role checks (producer, miller, lab technician), fraud detection on milling yield, PDF certificates with a QR code emailed to the producer, and JUnit / Mockito tests.">Appels synchrones avec OpenFeign, événements asynchrones avec RabbitMQ (Qualité publie un événement AnalyseValidée consommé par Récolte et Notification), sécurité Keycloak avec JWT et contrôle des rôles (producteur, moulinier, laborantin), détection des rendements suspects, certificats PDF avec QR code envoyés par email au producteur, et tests JUnit et Mockito.</p>
+            <p class="stack">Java 21 · Spring Boot 4 · Spring Cloud (Eureka, Gateway, Config) · OpenFeign · RabbitMQ · Keycloak / JWT · PostgreSQL · Flyway · OpenPDF · ZXing · Docker Compose · Swagger · JUnit · Mockito</p>
+            <div class="links">
+              <a href="https://github.com/ZouariAhmedNour/zitouna-microservices" target="_blank" rel="noopener" data-en="View the code on GitHub">Voir le code sur GitHub</a>
+            </div>
+          </div>
+          <div class="lab" id="ztLab">
+            <h4 data-en="Batch simulator">Simulateur de lot</h4>
+            <label><span class="lv"><span data-en="Milling yield">Rendement de trituration</span><output id="ztY">19 %</output></span>
+              <input type="range" id="ztYield" min="10" max="30" step="1" value="19" aria-describedby="ztYTag"><span id="ztYTag" class="tag good">Normal</span></label>
+            <label><span class="lv"><span data-en="Oil acidity">Acidité de l'huile</span><output id="ztA">0,4 %</output></span>
+              <input type="range" id="ztAcid" min="0.2" max="3" step="0.1" value="0.4" aria-describedby="ztATag"><span id="ztATag" class="tag good">Extra vierge</span></label>
+            <button type="button" class="go" id="ztGo" data-en="▶ Follow a batch">▶ Suivre un lot</button>
+            <div class="result" id="ztResult" aria-live="polite"></div>
+          </div>
+          <div class="flow">
+            <div class="archwrap"><svg class="arch" id="ztArch" viewBox="0 0 900 270" role="img" aria-label="Architecture de Zitouna : gateway, services Récolte, Trituration, Qualité, RabbitMQ et Notification">
+              <path class="e" id="zc-kc" d="M75 120 V62"/>
+              <path class="e" id="zc-gw" d="M120 145 H190"/>
+              <path class="e" id="zgw-re" d="M290 145 C330 145 330 60 375 60"/>
+              <path class="e" id="zgw-tr" d="M290 145 H375"/>
+              <path class="e" id="zgw-qu" d="M290 145 C330 145 330 230 375 230"/>
+              <path class="e feign" id="ztr-re" d="M445 128 V77"/>
+              <path class="e feign" id="zqu-tr" d="M445 213 V162"/>
+              <path class="e feign" id="zqu-re" d="M515 230 C585 230 585 60 515 60"/>
+              <path class="e evt" id="zqu-mq" d="M515 230 H600"/>
+              <path class="e evt" id="zmq-no" d="M700 230 H745"/>
+              <path class="e evt" id="zmq-re" d="M650 213 C650 120 600 60 515 60"/>
+              <path class="e" id="zno-pr" d="M815 213 V160"/>
+              <g class="n" id="zn-cl"><rect x="30" y="120" width="90" height="50" rx="10"/><text x="75" y="142">Client</text><text class="p" x="75" y="158">Swagger</text></g>
+              <g class="n" id="zn-kc"><rect x="30" y="18" width="90" height="44" rx="10"/><text x="75" y="38">Keycloak</text><text class="p" x="75" y="52">JWT · rôles</text></g>
+              <g class="n" id="zn-gw"><rect x="190" y="120" width="100" height="50" rx="10"/><text x="240" y="142">Gateway</text><text class="p" x="240" y="158">:8080</text></g>
+              <g class="n" id="zn-re"><rect x="375" y="38" width="140" height="44" rx="10"/><text x="445" y="58" data-en="Harvest">Récolte</text><text class="p" x="445" y="72">:8081 · PostgreSQL</text></g>
+              <g class="n" id="zn-tr"><rect x="375" y="123" width="140" height="44" rx="10"/><text x="445" y="143" data-en="Milling">Trituration</text><text class="p" x="445" y="157">:8082 · PostgreSQL</text></g>
+              <g class="n" id="zn-qu"><rect x="375" y="208" width="140" height="44" rx="10"/><text x="445" y="228" data-en="Quality">Qualité</text><text class="p" x="445" y="242">:8083 · PostgreSQL</text></g>
+              <g class="n" id="zn-mq"><rect x="600" y="208" width="100" height="44" rx="10"/><text x="650" y="228">RabbitMQ</text><text class="p" x="650" y="242" data-en="events">événements</text></g>
+              <g class="n" id="zn-no"><rect x="745" y="208" width="140" height="44" rx="10"/><text x="815" y="228">Notification</text><text class="p" x="815" y="242">:8084 · PDF + QR</text></g>
+              <g class="n" id="zn-pr"><rect x="755" y="118" width="120" height="42" rx="10"/><text x="815" y="137" data-en="✉ Producer">✉ Producteur</text><text class="p" x="815" y="151">Mailpit</text></g>
+              <text class="leg" x="190" y="262" data-en="— REST via gateway   - - OpenFeign (sync)   · · · RabbitMQ (async)   + Eureka · Config Server">— REST via gateway   - - OpenFeign (synchrone)   · · · RabbitMQ (asynchrone)   + Eureka · Config Server</text>
+              <circle class="pk" id="ztPk" r="6" cx="-20" cy="-20"/>
+            </svg></div>
+            <div class="console" id="ztLog" aria-live="polite"><div data-en="$ ready: choose a yield and an acidity, then follow a batch.">$ prêt : choisis un rendement et une acidité, puis suis un lot.</div></div>
+          </div>
+          <template id="ztQr"><svg class="qr" viewBox="-2 -2 37 37" role="img" aria-label="QR code : dépôt GitHub de Zitouna" shape-rendering="crispEdges"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><path d="M0 0h7v1h-7zM11 0h1v1h-1zM16 0h2v1h-2zM19 0h2v1h-2zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h4v1h-4zM15 1h2v1h-2zM18 1h1v1h-1zM20 1h2v1h-2zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM14 2h3v1h-3zM19 2h4v1h-4zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM14 4h3v1h-3zM18 4h4v1h-4zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h5v1h-5zM14 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM16 7h1v1h-1zM19 7h3v1h-3zM0 8h1v1h-1zM2 8h5v1h-5zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM23 8h1v1h-1zM26 8h5v1h-5zM0 9h3v1h-3zM4 9h2v1h-2zM7 9h1v1h-1zM9 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM18 9h4v1h-4zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h4v1h-4zM2 10h2v1h-2zM6 10h2v1h-2zM10 10h1v1h-1zM13 10h6v1h-6zM24 10h3v1h-3zM28 10h1v1h-1zM30 10h2v1h-2zM1 11h2v1h-2zM4 11h2v1h-2zM13 11h1v1h-1zM15 11h2v1h-2zM19 11h1v1h-1zM21 11h2v1h-2zM24 11h3v1h-3zM28 11h4v1h-4zM0 12h1v1h-1zM4 12h3v1h-3zM8 12h1v1h-1zM11 12h2v1h-2zM14 12h1v1h-1zM16 12h2v1h-2zM19 12h2v1h-2zM22 12h4v1h-4zM27 12h3v1h-3zM31 12h1v1h-1zM3 13h2v1h-2zM7 13h1v1h-1zM9 13h2v1h-2zM12 13h1v1h-1zM15 13h1v1h-1zM18 13h3v1h-3zM22 13h2v1h-2zM25 13h2v1h-2zM30 13h3v1h-3zM2 14h1v1h-1zM4 14h5v1h-5zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM18 14h1v1h-1zM22 14h1v1h-1zM25 14h3v1h-3zM31 14h1v1h-1zM1 15h1v1h-1zM3 15h3v1h-3zM10 15h2v1h-2zM14 15h2v1h-2zM19 15h1v1h-1zM21 15h1v1h-1zM25 15h2v1h-2zM30 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM6 16h3v1h-3zM12 16h4v1h-4zM17 16h1v1h-1zM20 16h1v1h-1zM22 16h4v1h-4zM27 16h2v1h-2zM32 16h1v1h-1zM0 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h2v1h-2zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h4v1h-4zM0 18h3v1h-3zM6 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h2v1h-2zM20 18h1v1h-1zM24 18h2v1h-2zM27 18h2v1h-2zM30 18h2v1h-2zM0 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM14 19h2v1h-2zM19 19h3v1h-3zM25 19h1v1h-1zM27 19h6v1h-6zM1 20h1v1h-1zM5 20h3v1h-3zM9 20h1v1h-1zM17 20h1v1h-1zM19 20h2v1h-2zM22 20h1v1h-1zM24 20h2v1h-2zM28 20h2v1h-2zM31 20h2v1h-2zM0 21h3v1h-3zM4 21h2v1h-2zM7 21h3v1h-3zM11 21h2v1h-2zM15 21h2v1h-2zM19 21h3v1h-3zM23 21h2v1h-2zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h1v1h-1zM6 22h3v1h-3zM10 22h2v1h-2zM14 22h1v1h-1zM17 22h2v1h-2zM20 22h1v1h-1zM25 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM9 23h3v1h-3zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h3v1h-3zM24 23h7v1h-7zM0 24h1v1h-1zM2 24h1v1h-1zM5 24h3v1h-3zM9 24h1v1h-1zM12 24h1v1h-1zM17 24h1v1h-1zM22 24h1v1h-1zM24 24h6v1h-6zM32 24h1v1h-1zM8 25h3v1h-3zM12 25h1v1h-1zM16 25h1v1h-1zM18 25h2v1h-2zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM11 26h1v1h-1zM13 26h1v1h-1zM15 26h4v1h-4zM20 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM12 27h4v1h-4zM20 27h5v1h-5zM28 27h3v1h-3zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h2v1h-2zM12 28h1v1h-1zM14 28h2v1h-2zM18 28h2v1h-2zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM13 29h3v1h-3zM17 29h4v1h-4zM22 29h4v1h-4zM28 29h1v1h-1zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h2v1h-2zM13 30h3v1h-3zM18 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM26 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM19 31h1v1h-1zM21 31h2v1h-2zM25 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h3v1h-3zM15 32h1v1h-1zM22 32h3v1h-3zM26 32h2v1h-2zM31 32h1v1h-1z" fill="#111"/></svg></template>
         </article>
         <article class="proj">
           <header><h3>DevisPro IA</h3><span class="chip web">WEB</span><span class="chip mob">MOBILE</span><span class="chip ai">IA</span></header>
@@ -412,6 +506,76 @@ footer{color:var(--muted);font:400 .8rem var(--mono);text-align:center}
           if(i===groceries.length-1)busy=false;
         },still?0:450+i*260)});
       },still?0:2900);
+    });
+  })();
+  // Zitouna simulator: applies the real business rules and animates the request flow between services
+  (function(){
+    var lab=document.getElementById('ztLab');if(!lab)return;
+    var Y=document.getElementById('ztYield'),A=document.getElementById('ztAcid'),go=document.getElementById('ztGo'),
+        res=document.getElementById('ztResult'),log=document.getElementById('ztLog'),pk=document.getElementById('ztPk'),
+        still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function en(){return document.documentElement.lang==='en'}
+    function t(f,e){return en()?e:f}
+    function num(v){return en()?String(v):String(v).replace('.',',')}
+    function grade(a){return a<=0.8?['good',t('Extra vierge','Extra virgin')]:a<=2?['mid',t('Vierge','Virgin')]:['bad',t('Déclassée','Downgraded')]}
+    function yieldOk(y){return y>=15&&y<=25}
+    function tags(){
+      var y=+Y.value,a=+A.value,g=grade(a);
+      document.getElementById('ztY').textContent=y+' %';document.getElementById('ztA').textContent=num(a.toFixed(1))+' %';
+      var yt=document.getElementById('ztYTag');yt.className='tag '+(yieldOk(y)?'good':'bad');yt.textContent=yieldOk(y)?'Normal':'SUSPECT';
+      var at=document.getElementById('ztATag');at.className='tag '+g[0];at.textContent=g[1];
+    }
+    Y.addEventListener('input',tags);A.addEventListener('input',tags);
+    document.getElementById('lang').addEventListener('click',function(){setTimeout(function(){tags();if(!go.disabled)res.innerHTML=''},0)});
+    tags();
+    function line(txt,cls){var d=document.createElement('div');if(cls)d.className=cls;d.textContent=txt;log.appendChild(d);
+      while(log.children.length>9)log.removeChild(log.firstChild)}
+    function node(id,c){var n=document.getElementById('zn-'+id);n.classList.remove('hit','ko','bus');if(c)n.classList.add(c)}
+    function reset(){[].forEach.call(lab.parentNode.querySelectorAll('.arch .n'),function(n){n.classList.remove('hit','ko','bus')});
+      [].forEach.call(lab.parentNode.querySelectorAll('.arch .e'),function(e){e.classList.remove('live')})}
+    function travel(ids,evt){return ids.reduce(function(p,id){return p.then(function(){return new Promise(function(done){
+      var path=document.getElementById(id),L=path.getTotalLength(),t0=null,dur=still?0:520;
+      path.classList.add('live');pk.setAttribute('class','pk'+(evt?' evt':''));
+      function step(ts){if(t0===null)t0=ts;var k=dur?Math.min((ts-t0)/dur,1):1,pt=path.getPointAtLength(L*k);
+        pk.setAttribute('cx',pt.x);pk.setAttribute('cy',pt.y);
+        if(k<1)requestAnimationFrame(step);else{path.classList.remove('live');done()}}
+      requestAnimationFrame(step);
+    })})},Promise.resolve())}
+    function wait(ms){return new Promise(function(r){setTimeout(r,still?0:ms)})}
+    go.addEventListener('click',function(){
+      var y=+Y.value,a=+A.value,g=grade(a),lot='ZT-2026-0142',kg=850,oil=Math.round(kg*y/100);
+      go.disabled=true;res.innerHTML='';log.innerHTML='';reset();
+      var flow=Promise.resolve()
+      .then(function(){line(t('🔐 Keycloak : connexion, jeton JWT (rôle PRODUCTEUR)','🔐 Keycloak: sign-in, JWT issued (PRODUCER role)'),'sec');node('kc','hit');return travel(['zc-kc'])})
+      .then(function(){line('POST /api/lots → '+t('Récolte : lot ','Harvest: batch ')+lot+t(' créé (850 kg, Chemlali)',' created (850 kg, Chemlali)'));return travel(['zc-gw','zgw-re'])})
+      .then(function(){node('gw','hit');node('re','hit');line('POST /api/triturations · '+t('rôle MOULINIER ✓','MILLER role ✓'),'sec');return travel(['zc-gw','zgw-tr'])})
+      .then(function(){node('tr','hit');line(t('OpenFeign → Récolte : lot trouvé, jamais pressé ✓','OpenFeign → Harvest: batch found, never pressed ✓'));return travel(['ztr-re'])})
+      .then(function(){
+        if(!yieldOk(y)){node('tr','ko');line(t('⚠️ Rendement ','⚠️ Yield ')+y+t(' % hors de [15 % – 25 %] → lot SUSPECT',' % outside [15 % – 25 %] → batch flagged SUSPECT'),'warn');
+          throw ['fraud'];}
+        line(t('Trituration : ','Milling: ')+oil+t(' kg d\'huile, rendement ',' kg of oil, yield ')+y+' % ✓','ok');
+        line('POST /api/analyses · '+t('rôle LABORANTIN ✓','LAB TECHNICIAN role ✓'),'sec');return travel(['zc-gw','zgw-qu'])})
+      .then(function(){node('qu','hit');line(t('OpenFeign → Trituration + Récolte : traçabilité complète','OpenFeign → Milling + Harvest: full traceability'));return travel(['zqu-tr']).then(function(){return travel(['zqu-re'])})})
+      .then(function(){
+        if(a>2){node('qu','ko');line(t('⚠️ Acidité ','⚠️ Acidity ')+num(a.toFixed(1))+t(' % > 2 % → huile déclassée, pas de certificat',' % > 2 % → downgraded oil, no certificate'),'warn');throw ['acid'];}
+        line(t('Qualité : ','Quality: ')+g[1].toLowerCase()+t(' (acidité ',' (acidity ')+num(a.toFixed(1))+' %) ✓','ok');
+        line(t('📨 Événement AnalyseValidée publié sur RabbitMQ','📨 AnalysisValidated event published to RabbitMQ'),'ev');node('mq','bus');return travel(['zqu-mq'],true)})
+      .then(function(){line(t('📨 Récolte consomme l\'événement → lot CERTIFIÉ','📨 Harvest consumes the event → batch CERTIFIED'),'ev');return travel(['zmq-re'],true)})
+      .then(function(){node('no','hit');line(t('📨 Notification : certificat PDF (OpenPDF) + QR code (ZXing)','📨 Notification: PDF certificate (OpenPDF) + QR code (ZXing)'),'ev');return travel(['zmq-no'],true)})
+      .then(function(){return travel(['zno-pr'])})
+      .then(function(){node('pr','hit');line(t('✉ Email envoyé au producteur avec le certificat','✉ Email sent to the producer with the certificate'),'ok');return wait(150)})
+      .then(function(){
+        res.innerHTML='<div class="cert">'+document.getElementById('ztQr').innerHTML+'<div><b>'+t('Certificat ','Certificate ')+lot+'</b><small>'+
+          t('Huile d\'olive ','Olive oil · ')+g[1].toLowerCase()+' · '+t('acidité ','acidity ')+num(a.toFixed(1))+' %<br>Chemlali · 850 kg → '+oil+t(' kg d\'huile',' kg of oil')+'<br>'+
+          t('Scanne le QR : il ouvre le code du projet','Scan the QR: it opens the project code')+'</small></div></div>';
+      })
+      .catch(function(why){
+        if(!Array.isArray(why))throw why;
+        res.innerHTML='<div class="alert">'+(why[0]==='fraud'
+          ?t('<b>Lot bloqué :</b> rendement suspect, aucune analyse ni certificat. Règle métier testée avec JUnit.','<b>Batch blocked:</b> suspicious yield, no analysis or certificate. Business rule covered by JUnit tests.')
+          :t('<b>Pas de certificat :</b> une huile déclassée n\'est jamais certifiée.','<b>No certificate:</b> downgraded oil is never certified.'))+'</div>';
+      })
+      .then(function(){pk.setAttribute('cx',-20);pk.setAttribute('cy',-20);go.disabled=false});
     });
   })();
   // 3D photo: tilts toward the pointer
