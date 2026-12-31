@@ -189,6 +189,54 @@ footer{color:var(--muted);font:400 .8rem var(--mono);text-align:center}
 .console .ok{color:#9be3a0}.console .warn{color:#ff9d9d}.console .ev{color:#f3d38a}.console .sec{color:#d79be6}
 @media (max-width:820px){.proj.zt,.flow{grid-template-columns:minmax(0,1fr)}.console{height:180px}.flow svg.arch{min-width:640px}}
 @media (prefers-reduced-motion:reduce){.cert,.alert,.console div{animation:none}}
+/* DevisPro IA: featured project with a quote assistant simulator (catalogue-only lines, Zod-shaped JSON, server-style totals). */
+.proj.dp{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px 32px;align-items:start}
+.dp .txt{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dp .links{display:flex;flex-wrap:wrap;gap:10px 18px;font-weight:500}
+.asst{display:flex;flex-direction:column;gap:10px;background:rgba(6,11,29,.55);border:1px solid var(--line);border-radius:14px;padding:16px}
+.asst h4{margin:0;font:500 .78rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:#c7a6ff}
+.asst .cat{font:400 .74rem var(--mono);color:var(--muted);margin:0}
+.asst textarea{width:100%;min-height:78px;resize:vertical;font:400 .88rem/1.5 var(--body);color:var(--ink);background:#0b1430;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.asst textarea:focus{outline:2px solid #a37bff;outline-offset:1px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{font:400 .72rem var(--body);text-align:left;border-radius:8px;padding:4px 8px;color:var(--muted)}
+.asst .row{display:flex;gap:8px}
+.asst .row button{font-size:.8rem;padding:8px 12px}
+.asst .gen{flex:1;color:#fff;background:#7c3aed;border-color:#7c3aed;font-weight:600}
+.asst .gen:hover{color:#fff;background:#9257ff;border-color:#9257ff}
+.asst button:disabled{opacity:.55;cursor:wait}
+.mic.rec{color:#ff8f8f;border-color:#ff6b6b;animation:recp 1s ease-in-out infinite}
+@keyframes recp{50%{box-shadow:0 0 0 6px rgba(255,107,107,.18)}}
+.asst .note{font-size:.72rem;color:var(--muted);margin:0}
+.dpout{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px}
+.pane{background:rgba(6,11,29,.55);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.pane .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:500 .74rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.zod{font:500 .68rem var(--mono);padding:2px 8px;border-radius:999px;color:#9be3a0;background:#163a22;text-transform:none;letter-spacing:0;opacity:0;transition:opacity .3s}
+.zod.on{opacity:1}
+.pane pre{margin:0;font:400 .74rem/1.55 var(--mono);color:#b9c7ea;white-space:pre-wrap;word-break:break-word;min-height:190px;max-height:290px;overflow:auto}
+.pane pre .k{color:#9fc0ff}.pane pre .s{color:#f3d38a}.pane pre .n{color:#6fd6b6}
+table.qt{width:100%;border-collapse:collapse;font-size:.82rem}
+.qt th{font:500 .7rem var(--mono);color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+.qt th:first-child,.qt td:first-child{text-align:left}
+.qt td{padding:6px;text-align:right;border-bottom:1px solid rgba(140,165,235,.12);white-space:nowrap}
+.qt td:first-child{white-space:normal}
+.qt tr.in{animation:certin .35s ease-out both}
+.qt .empty td{color:var(--muted);text-align:center;font-size:.8rem;padding:18px 6px}
+.tot{display:grid;grid-template-columns:1fr auto;gap:3px 16px;font-size:.84rem;margin-left:auto;min-width:220px}
+.tot span:nth-child(2n){text-align:right;font-family:var(--mono)}
+.tot .ttc{font:700 1.05rem var(--display);color:var(--ink);border-top:1px solid var(--line);padding-top:6px;margin-top:3px}
+.tot small{color:var(--muted)}
+.qbox{border-radius:10px;padding:9px 12px;font-size:.82rem;background:#3a2c0f;border:1px solid #8a6a1f;color:#ffe3a3}
+.rbox{border-radius:10px;padding:9px 12px;font-size:.82rem;background:#3d1518;border:1px solid #8c2a30;color:#ffd0d0}
+.qbox ul,.rbox ul{margin:4px 0 0;padding-left:18px}
+.dpshots{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.dpshots a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.dpshots a:hover{transform:translateY(-3px);border-color:var(--accent)}
+.dpshots img{display:block;width:100%;height:auto;aspect-ratio:900/430;object-fit:cover;object-position:top}
+.dpshots figcaption{grid-column:1/-1;font:400 .78rem var(--mono);color:var(--muted);text-align:center}
+@media (max-width:520px){.qt th:nth-child(3),.qt td:nth-child(3),.qt th:nth-child(4),.qt td:nth-child(4),.qt td small{display:none}.tot{min-width:0;width:100%}}
+@media (max-width:820px){.proj.dp,.dpout{grid-template-columns:minmax(0,1fr)}.dpshots{grid-template-columns:minmax(0,1fr)}.pane pre{min-height:120px}}
+@media (prefers-reduced-motion:reduce){.mic.rec,.qt tr.in{animation:none}}
 </style>
 </head>
 <body>
@@ -368,12 +416,52 @@ footer{color:var(--muted);font:400 .8rem var(--mono);text-align:center}
           </div>
           <template id="ztQr"><svg class="qr" viewBox="-2 -2 37 37" role="img" aria-label="QR code : dépôt GitHub de Zitouna" shape-rendering="crispEdges"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><path d="M0 0h7v1h-7zM11 0h1v1h-1zM16 0h2v1h-2zM19 0h2v1h-2zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h4v1h-4zM15 1h2v1h-2zM18 1h1v1h-1zM20 1h2v1h-2zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM14 2h3v1h-3zM19 2h4v1h-4zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM14 4h3v1h-3zM18 4h4v1h-4zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h5v1h-5zM14 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM16 7h1v1h-1zM19 7h3v1h-3zM0 8h1v1h-1zM2 8h5v1h-5zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM23 8h1v1h-1zM26 8h5v1h-5zM0 9h3v1h-3zM4 9h2v1h-2zM7 9h1v1h-1zM9 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM18 9h4v1h-4zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h4v1h-4zM2 10h2v1h-2zM6 10h2v1h-2zM10 10h1v1h-1zM13 10h6v1h-6zM24 10h3v1h-3zM28 10h1v1h-1zM30 10h2v1h-2zM1 11h2v1h-2zM4 11h2v1h-2zM13 11h1v1h-1zM15 11h2v1h-2zM19 11h1v1h-1zM21 11h2v1h-2zM24 11h3v1h-3zM28 11h4v1h-4zM0 12h1v1h-1zM4 12h3v1h-3zM8 12h1v1h-1zM11 12h2v1h-2zM14 12h1v1h-1zM16 12h2v1h-2zM19 12h2v1h-2zM22 12h4v1h-4zM27 12h3v1h-3zM31 12h1v1h-1zM3 13h2v1h-2zM7 13h1v1h-1zM9 13h2v1h-2zM12 13h1v1h-1zM15 13h1v1h-1zM18 13h3v1h-3zM22 13h2v1h-2zM25 13h2v1h-2zM30 13h3v1h-3zM2 14h1v1h-1zM4 14h5v1h-5zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM18 14h1v1h-1zM22 14h1v1h-1zM25 14h3v1h-3zM31 14h1v1h-1zM1 15h1v1h-1zM3 15h3v1h-3zM10 15h2v1h-2zM14 15h2v1h-2zM19 15h1v1h-1zM21 15h1v1h-1zM25 15h2v1h-2zM30 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM6 16h3v1h-3zM12 16h4v1h-4zM17 16h1v1h-1zM20 16h1v1h-1zM22 16h4v1h-4zM27 16h2v1h-2zM32 16h1v1h-1zM0 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h2v1h-2zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h4v1h-4zM0 18h3v1h-3zM6 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h2v1h-2zM20 18h1v1h-1zM24 18h2v1h-2zM27 18h2v1h-2zM30 18h2v1h-2zM0 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM14 19h2v1h-2zM19 19h3v1h-3zM25 19h1v1h-1zM27 19h6v1h-6zM1 20h1v1h-1zM5 20h3v1h-3zM9 20h1v1h-1zM17 20h1v1h-1zM19 20h2v1h-2zM22 20h1v1h-1zM24 20h2v1h-2zM28 20h2v1h-2zM31 20h2v1h-2zM0 21h3v1h-3zM4 21h2v1h-2zM7 21h3v1h-3zM11 21h2v1h-2zM15 21h2v1h-2zM19 21h3v1h-3zM23 21h2v1h-2zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h1v1h-1zM6 22h3v1h-3zM10 22h2v1h-2zM14 22h1v1h-1zM17 22h2v1h-2zM20 22h1v1h-1zM25 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM9 23h3v1h-3zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h3v1h-3zM24 23h7v1h-7zM0 24h1v1h-1zM2 24h1v1h-1zM5 24h3v1h-3zM9 24h1v1h-1zM12 24h1v1h-1zM17 24h1v1h-1zM22 24h1v1h-1zM24 24h6v1h-6zM32 24h1v1h-1zM8 25h3v1h-3zM12 25h1v1h-1zM16 25h1v1h-1zM18 25h2v1h-2zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM11 26h1v1h-1zM13 26h1v1h-1zM15 26h4v1h-4zM20 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM12 27h4v1h-4zM20 27h5v1h-5zM28 27h3v1h-3zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h2v1h-2zM12 28h1v1h-1zM14 28h2v1h-2zM18 28h2v1h-2zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM13 29h3v1h-3zM17 29h4v1h-4zM22 29h4v1h-4zM28 29h1v1h-1zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h2v1h-2zM13 30h3v1h-3zM18 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM26 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM19 31h1v1h-1zM21 31h2v1h-2zM25 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h3v1h-3zM15 32h1v1h-1zM22 32h3v1h-3zM26 32h2v1h-2zM31 32h1v1h-1z" fill="#111"/></svg></template>
         </article>
-        <article class="proj">
-          <header><h3>DevisPro IA</h3><span class="chip web">WEB</span><span class="chip mob">MOBILE</span><span class="chip ai">IA</span></header>
-          <span class="ctx" data-en="Quoting assistant for building tradespeople · 2026">Assistant de devis pour artisans du bâtiment · 2026</span>
-          <p data-en="Turns a job description, typed or dictated, into a priced quote built from the tradesperson's own service catalogue. The LLM returns structured JSON validated by Zod, rejects services outside the catalogue and asks questions when information is missing; excl. VAT / VAT / incl. VAT totals are rechecked server-side in a SQL transaction. Multi-company isolation through Row Level Security and explicit GRANTs, and a GitHub Actions CI (lint, typecheck, Vitest, pgTAP, Deno with a mocked LLM) with continuous deployment on Vercel.">Transforme une description de chantier, tapée ou dictée, en devis chiffré à partir du catalogue de prestations de l'artisan. Le LLM renvoie un JSON structuré validé par Zod, rejette les prestations hors catalogue et pose des questions quand une information manque ; les totaux HT/TVA/TTC sont revérifiés côté serveur dans une transaction SQL. Isolation multi-entreprises par Row Level Security et GRANT explicites, et CI GitHub Actions (lint, typecheck, Vitest, pgTAP, Deno avec LLM simulé) avec déploiement continu sur Vercel.</p>
-          <p class="stack">React + TypeScript (Vite) · Tailwind CSS · shadcn/ui · TanStack Query · React Native / Expo <span data-en="(in progress)">(en cours)</span> · Supabase (PostgreSQL, Auth, Storage, Edge Functions Deno) · Groq (gpt-oss, Whisper) · Zod · Vercel</p>
-          <a href="https://github.com/ZouariAhmedNour/devispro-ia" target="_blank" rel="noopener" data-en="View the code on GitHub">Voir le code sur GitHub</a>
+        <article class="proj dp" id="devispro">
+          <div class="txt">
+            <header><h3>DevisPro IA</h3><span class="chip web">WEB</span><span class="chip mob">MOBILE</span><span class="chip ai">IA</span></header>
+            <span class="ctx" data-en="Quoting assistant for building tradespeople · 2026">Assistant de devis pour artisans du bâtiment · 2026</span>
+            <p data-en="Turns a job description, typed or dictated (Whisper), into a priced quote built from the tradesperson's own service catalogue. The LLM returns structured JSON validated by Zod, rejects services outside the catalogue and asks questions when information is missing instead of inventing it; excl. VAT / VAT / incl. VAT totals are rechecked server-side in a SQL transaction, and the PDF is generated server-side.">Transforme une description de chantier, tapée ou dictée (Whisper), en devis chiffré à partir du catalogue de prestations de l'artisan. Le LLM renvoie un JSON structuré validé par Zod, rejette les prestations hors catalogue et pose des questions quand une information manque, au lieu de l'inventer ; les totaux HT/TVA/TTC sont revérifiés côté serveur dans une transaction SQL, et le PDF est généré côté serveur.</p>
+            <p data-en="Multi-company isolation through Row Level Security and explicit GRANTs, a React web back office and an Expo mobile app for on-site entry, GitHub Actions CI (lint, typecheck, Vitest, pgTAP, Deno with a mocked LLM, Playwright end-to-end) and continuous deployment on Vercel.">Isolation multi-entreprises par Row Level Security et GRANT explicites, back-office web React et application mobile Expo pour la saisie sur le chantier, CI GitHub Actions (lint, typecheck, Vitest, pgTAP, Deno avec LLM simulé, Playwright de bout en bout) et déploiement continu sur Vercel.</p>
+            <p class="stack">React + TypeScript (Vite) · Tailwind CSS · shadcn/ui · TanStack Query · React Native / Expo (EAS) · Supabase (PostgreSQL, Auth, Storage, Edge Functions Deno) · Groq (gpt-oss, Whisper) · Zod · pdf-lib · Vitest · pgTAP · Playwright · Vercel</p>
+            <div class="links">
+              <a href="https://devispro-ia-weld.vercel.app" target="_blank" rel="noopener" data-en="Try the live web app">Essayer l'app web en ligne</a>
+              <a href="https://github.com/ZouariAhmedNour/devispro-ia" target="_blank" rel="noopener" data-en="View the code on GitHub">Voir le code sur GitHub</a>
+            </div>
+          </div>
+          <div class="asst">
+            <h4 data-en="AI assistant · simulation">Assistant IA · simulation</h4>
+            <p class="cat" data-en="Catalogue: Martin Carrelage (5 services)">Catalogue : Martin Carrelage (5 prestations)</p>
+            <textarea id="dpText" rows="3" aria-label="Description du chantier">Salle de bain de 12 m², enlever l'ancien carrelage et poser du neuf</textarea>
+            <div class="presets">
+              <button type="button" data-en="Bathroom 12 m², remove the old tiles and lay new ones">Salle de bain de 12 m², enlever l'ancien carrelage et poser du neuf</button>
+              <button type="button" data-en="Redo the shower wall tiles and the floor tiles">Refaire la faïence de la douche et le carrelage du sol</button>
+              <button type="button" data-en="Kitchen 20 m²: levelling, floor tiles and repaint the walls">Cuisine de 20 m² : ragréage, carrelage au sol et repeindre les murs</button>
+            </div>
+            <div class="row">
+              <button type="button" class="mic" id="dpMic" data-en="🎙 Dictate">🎙 Dicter</button>
+              <button type="button" class="gen" id="dpGen" data-en="✨ Generate the quote">✨ Générer le devis</button>
+            </div>
+            <p class="note" data-en="Runs in your browser: the real app calls Groq (gpt-oss) from a Supabase Edge Function.">Simulation dans le navigateur : la vraie app appelle Groq (gpt-oss) depuis une Edge Function Supabase.</p>
+          </div>
+          <div class="dpout">
+            <div class="pane">
+              <div class="ph"><span data-en="LLM response (JSON)">Réponse du LLM (JSON)</span><span class="zod" id="dpZod">✓ Zod · QuoteDraftSchema</span></div>
+              <pre id="dpJson" aria-live="polite">{ }</pre>
+            </div>
+            <div class="pane">
+              <div class="ph"><span data-en="Quote">Devis</span><span id="dpCount"></span></div>
+              <table class="qt"><thead><tr><th data-en="Service">Prestation</th><th data-en="Qty">Qté</th><th data-en="Unit price">PU HT</th><th data-en="VAT">TVA</th><th data-en="Total excl. VAT">Total HT</th></tr></thead>
+                <tbody id="dpLines"><tr class="empty"><td colspan="5" data-en="Generate a quote to see the lines.">Génère un devis pour voir les lignes.</td></tr></tbody></table>
+              <div id="dpBoxes"></div>
+              <div class="tot" id="dpTot"></div>
+            </div>
+          </div>
+          <figure class="dpshots">
+            <a href="img/devispro/editeur-ia.webp" target="_blank" rel="noopener"><img src="img/devispro/editeur-ia.webp" width="900" height="424" loading="lazy" alt="DevisPro IA : lignes générées par l'assistant à partir du catalogue, totaux en direct"></a>
+            <a href="img/devispro/questions-ia.webp" target="_blank" rel="noopener"><img src="img/devispro/questions-ia.webp" width="900" height="421" loading="lazy" alt="DevisPro IA : l'IA demande la surface au lieu de l'inventer"></a>
+            <a href="img/devispro/pdf.webp" target="_blank" rel="noopener"><img src="img/devispro/pdf.webp" width="900" height="447" loading="lazy" alt="DevisPro IA : PDF du devis généré côté serveur"></a>
+            <figcaption data-en="Screenshots of the real app: AI editor, clarifying questions, server-side PDF">Captures de l'application réelle : éditeur IA, questions de l'IA, PDF côté serveur</figcaption>
+          </figure>
         </article>
         <article class="proj">
           <header><h3 data-en="AML &amp; anti-fraud copilot">Copilote anti-fraude et anti-blanchiment</h3><span class="chip web">WEB</span><span class="chip mob">MOBILE</span><span class="chip ai">IA</span></header>
@@ -577,6 +665,96 @@ footer{color:var(--muted);font:400 .8rem var(--mono);text-align:center}
       })
       .then(function(){pk.setAttribute('cx',-20);pk.setAttribute('cy',-20);go.disabled=false});
     });
+  })();
+  // DevisPro IA simulator: catalogue-only lines, questions instead of guesses, totals computed in cents like packages/shared
+  (function(){
+    var ta=document.getElementById('dpText');if(!ta)return;
+    var gen=document.getElementById('dpGen'),mic=document.getElementById('dpMic'),pre=document.getElementById('dpJson'),
+        zod=document.getElementById('dpZod'),tbody=document.getElementById('dpLines'),boxes=document.getElementById('dpBoxes'),
+        tot=document.getElementById('dpTot'),count=document.getElementById('dpCount'),
+        still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,busy=false;
+    function en(){return document.documentElement.lang==='en'}
+    function t(f,e){return en()?e:f}
+    var CAT={
+      depose:{fr:'Dépose ancien carrelage',en:'Old tile removal',u:'m²',p:1500,v:10},
+      sol:{fr:'Pose carrelage sol',en:'Floor tiling',u:'m²',p:3500,v:10},
+      faience:{fr:'Pose faïence murale',en:'Wall tiling',u:'m²',p:4200,v:10},
+      ragreage:{fr:'Ragréage sol',en:'Floor levelling',u:'m²',p:1800,v:10},
+      deplacement:{fr:'Déplacement',en:'Travel',u:'forfait',p:4000,v:20}};
+    var money=function(c){return new Intl.NumberFormat(en()?'en-GB':'fr-FR',{style:'currency',currency:'EUR'}).format(c/100)};
+    function lineHt(q,p){return Math.round(Math.round(q*100)*p/100)}
+    function draft(text){
+      var s=text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),lines=[],questions=[],rejected=[];
+      var surf=[],re=/(\d+(?:[.,]\d+)?)\s*(m²|m2|metres? carres|square met|sqm)/g,m;
+      while((m=re.exec(text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')))) surf.push(parseFloat(m[1].replace(',','.')));
+      var room=(s.match(/salle de bain|salle a manger|cuisine|salon|sejour|chambre|douche|entree|bathroom|kitchen|living room|dining room|bedroom|shower/)||[''])[0];
+      var tile=/carrel|tile|tiling/.test(s),
+          removal=/(enlev|retir|depos|demol|ancien|remove|old)/.test(s)&&tile,
+          wall=/(faience|crédence|credence|wall til|mur(al)?e? en carr)/.test(s),
+          floor=tile&&(/(pose|poser|posez|neuf|nouveau|refaire|refait|carreler|au sol|du sol|lay|new|floor)/.test(s)),
+          lev=/(ragreage|nivel|level)/.test(s),
+          travel=/(deplacement|travel|trip)/.test(s);
+      var floorSurf=surf[0],wallSurf=surf.length>1?surf[1]:undefined;
+      function add(id,q){lines.push({catalog_item_id:'cat_'+id,quantity:q,note:room})}
+      function need(id,q,fr,en_){if(q)add(id,q);else questions.push(t(fr,en_))}
+      if(removal)need('depose',floorSurf,'Quelle surface de carrelage faut-il déposer (m²) ?','What area of old tiles must be removed (m²)?');
+      if(lev)need('ragreage',floorSurf,'Quelle est la surface du sol à ragréer (m²) ?','What floor area needs levelling (m²)?');
+      if(floor)need('sol',floorSurf,'Quelle est la surface du sol à carreler (m²) ?','What floor area needs tiling (m²)?');
+      if(wall)need('faience',wallSurf||(floor?undefined:floorSurf),'Quelle surface de faïence murale (m²) ?','What wall area needs tiling (m²)?');
+      if(travel)add('deplacement',1);
+      if(/(peind|peintur|paint)/.test(s))rejected.push({ref:t('Peinture des murs','Wall painting'),reason:t('hors catalogue de Martin Carrelage','not in Martin Carrelage\'s catalogue')});
+      if(/(plomb|plumb)/.test(s))rejected.push({ref:t('Plomberie','Plumbing'),reason:t('hors catalogue','not in the catalogue')});
+      if(/(electri)/.test(s))rejected.push({ref:t('Électricité','Electrical work'),reason:t('hors catalogue','not in the catalogue')});
+      if(!lines.length&&!questions.length&&!rejected.length)questions.push(t('Quels travaux de carrelage faut-il chiffrer ?','Which tiling work should be quoted?'));
+      return {lines:lines,questions:questions,rejected:rejected};
+    }
+    function color(json){return json.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})
+      .replace(/"([^"]+)"(\s*:)/g,'<span class="k">"$1"</span>$2').replace(/:\s"([^"]*)"/g,': <span class="s">"$1"</span>')
+      .replace(/"(cat_[a-z]+|[^"<]*\?)"/g,'<span class="s">"$1"</span>').replace(/:\s(\d+(?:\.\d+)?)/g,': <span class="n">$1</span>')}
+    function typeJson(str){return new Promise(function(done){
+      if(still){pre.innerHTML=color(str);return done()}
+      var i=0,step=Math.max(3,Math.ceil(str.length/45));
+      (function tick(){i=Math.min(str.length,i+step);pre.textContent=str.slice(0,i);
+        if(i<str.length)setTimeout(tick,16);else{pre.innerHTML=color(str);done()}})();
+    })}
+    function render(d){
+      tbody.innerHTML='';boxes.innerHTML='';tot.innerHTML='';
+      var rows=d.lines.map(function(l){var c=CAT[l.catalog_item_id.slice(4)];return{c:c,q:l.quantity,ht:lineHt(l.quantity,c.p),note:l.note}});
+      count.textContent=rows.length+t(' ligne(s)',' line(s)');
+      if(!rows.length)tbody.innerHTML='<tr class="empty"><td colspan="5">'+t('Aucune ligne : l\'IA attend une précision.','No lines: the AI is waiting for details.')+'</td></tr>';
+      rows.forEach(function(r,i){var tr=document.createElement('tr');tr.className='in';tr.style.animationDelay=(still?0:i*120)+'ms';
+        tr.innerHTML='<td>'+(en()?r.c.en:r.c.fr)+(r.note?' <small style="color:var(--muted)">('+r.note+')</small>':'')+'</td><td>'+r.q+' '+(r.c.u==='forfait'&&en()?'flat':r.c.u)+'</td><td>'+money(r.c.p)+'</td><td>'+r.c.v+' %</td><td>'+money(r.ht)+'</td>';
+        tbody.appendChild(tr)});
+      if(d.questions.length)boxes.innerHTML+='<div class="qbox"><b>'+t('❓ L\'IA a besoin de précisions','❓ The AI needs more details')+'</b><ul>'+d.questions.map(function(q){return'<li>'+q+'</li>'}).join('')+'</ul><small>'+t('Complète la description, puis relance.','Add the details, then generate again.')+'</small></div>';
+      if(d.rejected.length)boxes.innerHTML+='<div class="rbox"><b>'+t('⛔ Refusé (hors catalogue)','⛔ Rejected (not in the catalogue)')+'</b><ul>'+d.rejected.map(function(r){return'<li>'+r.ref+' : '+r.reason+'</li>'}).join('')+'</ul></div>';
+      if(rows.length){
+        var byRate={};rows.forEach(function(r){byRate[r.c.v]=(byRate[r.c.v]||0)+r.ht});
+        var ht=rows.reduce(function(a,r){return a+r.ht},0),vat=0,h='<span>'+t('Total HT','Total excl. VAT')+'</span><span>'+money(ht)+'</span>';
+        Object.keys(byRate).sort(function(a,b){return a-b}).forEach(function(k){var v=Math.round(byRate[k]*Math.round(k*100)/10000);vat+=v;
+          h+='<span>'+t('TVA ','VAT ')+k+' % <small>('+t('sur ','on ')+money(byRate[k])+')</small></span><span>'+money(v)+'</span>'});
+        h+='<span class="ttc">'+t('Total TTC','Total incl. VAT')+'</span><span class="ttc">'+money(ht+vat)+'</span>';
+        tot.innerHTML=h;
+      }
+    }
+    function run(){
+      if(busy)return;busy=true;gen.disabled=mic.disabled=true;zod.classList.remove('on');
+      var d=draft(ta.value);pre.textContent='…';
+      setTimeout(function(){typeJson(JSON.stringify(d,null,2)).then(function(){zod.classList.add('on');render(d);busy=false;gen.disabled=mic.disabled=false})},still?0:450);
+    }
+    gen.addEventListener('click',run);
+    [].forEach.call(document.querySelectorAll('.presets button'),function(b){b.addEventListener('click',function(){ta.value=b.textContent;run()})});
+    mic.addEventListener('click',function(){
+      if(busy)return;busy=true;gen.disabled=mic.disabled=true;
+      var phrase=document.querySelector('.presets button:nth-child(3)').textContent;
+      mic.classList.add('rec');ta.value='';ta.placeholder=t('🎙 Écoute… transcription Whisper','🎙 Listening… Whisper transcription');
+      setTimeout(function(){mic.classList.remove('rec');ta.placeholder='';var i=0;
+        (function tick(){i+=2;ta.value=phrase.slice(0,i);if(i<phrase.length&&!still)setTimeout(tick,22);else{ta.value=phrase;busy=false;run()}})();
+      },still?0:1300);
+    });
+    document.getElementById('lang').addEventListener('click',function(){setTimeout(function(){
+      if(busy)return;ta.value=document.querySelector('.presets button').textContent;pre.textContent='{ }';zod.classList.remove('on');
+      tbody.innerHTML='<tr class="empty"><td colspan="5">'+t('Génère un devis pour voir les lignes.','Generate a quote to see the lines.')+'</td></tr>';boxes.innerHTML='';tot.innerHTML='';count.textContent='';
+    },0)});
   })();
   // 3D photo: tilts toward the pointer
   var pop=document.querySelector('.pop'),tilt=pop.querySelector('.tilt');
